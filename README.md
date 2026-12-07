@@ -152,6 +152,30 @@ uvicorn ragdocs.main:app --port 8000
 
 To use your own documents, put PDFs in `data/docs/` and run `python -m ragdocs.ingest` again. The headings it recognises are those of EU legislation; other documents are chunked by size and still cite their pages.
 
+### On Azure, within the free grant
+
+[deploy/Dockerfile](deploy/Dockerfile) builds one container for the cloud: Ollama for CPUs (without the 4.4 GB of CUDA libraries in the official image), both models, the API, and an index built at image build time. A cold start then only loads the models from local disk. [deploy/main.bicep](deploy/main.bicep) runs it on Azure Container Apps (Consumption plan):
+
+- **Scales to zero.** While nobody uses the demo, no replica runs and nothing is billed. The first question after a pause waits while Azure pulls the image and starts the container.
+- **One replica at most**, with 4 vCPU and 8 GiB. Heavy traffic gets status 429 instead of more replicas, which caps the cost.
+- **No Log Analytics workspace**, so there are no log ingestion charges.
+- **Free in practice.** Each subscription gets 180,000 vCPU-seconds and 360,000 GiB-seconds a month for free, which is about 12.5 hours of active use at this size. [deploy/budget.bicep](deploy/budget.bicep) emails you as soon as anything is charged.
+
+```bash
+# 1. Build and push ghcr.io/<owner>/rag-docs-assistant: run the "publish" workflow in the Actions tab,
+#    then make the package public in its GitHub settings.
+# 2. Deploy with the Azure CLI (or prefix each command with: docker run -it -v ~/.azure:/root/.azure -v $PWD:/repo -w /repo mcr.microsoft.com/azure-cli)
+az login
+az provider register --namespace Microsoft.App --wait
+az group create --name rag-docs-assistant --location westeurope
+az deployment group create --resource-group rag-docs-assistant --template-file deploy/main.bicep \
+  --parameters image=ghcr.io/<owner>/rag-docs-assistant:latest
+az deployment sub create --location westeurope --template-file deploy/budget.bicep --parameters contactEmail=<you@example.com>
+
+# To remove everything again:
+az group delete --name rag-docs-assistant
+```
+
 ## API
 
 | Method | Path | What it does |
@@ -247,6 +271,11 @@ eval/
   run_eval.py           answer accuracy, citations, retrieval
   compare_retrieval.py  embedding models x chunk sizes x retrieval modes
   results/              the latest results
+deploy/
+  Dockerfile     one cloud container: Ollama for CPUs, models, API, prebuilt index
+  cloud.sh       starts Ollama and the API inside it
+  main.bicep     Azure Container Apps, scales to zero
+  budget.bicep   a cost alert for the subscription
 data/docs/       the EU AI Act PDF
 ```
 
