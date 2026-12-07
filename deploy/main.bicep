@@ -21,9 +21,8 @@ resource environment 'Microsoft.App/managedEnvironments@2025-07-01' = {
   name: '${name}-env'
   location: location
   properties: {
-    appLogsConfiguration: {
-      destination: 'none' // no Log Analytics workspace, so no log ingestion charges
-    }
+    // No appLogsConfiguration: logs are not stored, so there is no Log Analytics workspace to pay for.
+    // (The API rejects the string 'none' as a destination; leaving the setting out is what means none.)
     workloadProfiles: [
       {
         name: 'Consumption'
