@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG Docs Assistant</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='6' y='3' width='20' height='26' rx='3' fill='%231f3a8a'/><rect x='10' y='9' width='12' height='2' fill='%23fff'/><rect x='10' y='14' width='12' height='2' fill='%23fff'/><rect x='10' y='19' width='8' height='2' fill='%23facc15'/></svg>">
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --ink: #1c2330; --muted: #5d6778; --line: #e3e6eb;
+    --accent: #1f3a8a; --accent-soft: #e8edfb; --mark: #facc15; --mark-soft: #fff8db;
+    --ok: #15803d; --warn: #b45309; --radius: 10px;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.55; }
+  header { display: flex; align-items: center; gap: 14px; padding: 14px 24px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 17px; margin: 0; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); font-size: 13px; }
+  .status { margin-left: auto; font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #9aa3b2; }
+  .dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); }
+  main { display: grid; grid-template-columns: minmax(380px, 46fr) 54fr; gap: 20px; padding: 20px 24px; height: calc(100vh - 66px); }
+  .column { display: flex; flex-direction: column; gap: 16px; min-height: 0; overflow-y: auto; padding-right: 4px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  form { display: flex; gap: 10px; }
+  textarea { flex: 1; resize: none; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; min-height: 44px; outline: none; }
+  textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  button.primary { font: inherit; font-weight: 600; background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 0 20px; cursor: pointer; }
+  button.primary:disabled { opacity: 0.55; cursor: progress; }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+  .examples span { color: var(--muted); font-size: 13px; }
+  .chip { font: inherit; font-size: 13px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; cursor: pointer; color: var(--ink); }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 8px; }
+  #answer { font-size: 16px; min-height: 1.5em; }
+  #answer p { margin: 0 0 10px; } #answer p:last-child { margin-bottom: 0; }
+  #answer ul { margin: 0 0 10px; padding-left: 20px; }
+  .cite { font: inherit; font-size: 11px; font-weight: 700; vertical-align: 2px; line-height: 1; margin: 0 1px; padding: 3px 6px; border-radius: 6px; border: 0; background: var(--accent-soft); color: var(--accent); cursor: pointer; }
+  .cite:hover { background: var(--accent); color: #fff; }
+  .meta { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .refused { color: var(--muted); font-style: italic; }
+  .error { color: #b91c1c; }
+  .placeholder { color: var(--muted); }
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: -2px; margin-right: 8px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .source { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+  .source:hover { border-color: #b8c2d6; }
+  .source.cited { border-left: 4px solid var(--mark); background: var(--mark-soft); }
+  .source.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .source .head { display: flex; gap: 8px; align-items: baseline; font-size: 13px; }
+  .source .num { font-weight: 700; color: var(--accent); }
+  .source .section { font-weight: 600; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .source .pages { font-size: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; white-space: nowrap; }
+  .source .tag { font-size: 11px; font-weight: 700; color: #854d0e; }
+  .source .text { font-size: 13px; color: var(--muted); margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .source.open .text { -webkit-line-clamp: unset; }
+  .viewer { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; min-height: 0; }
+  .viewer-bar { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .viewer-bar strong { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .viewer-bar a { color: var(--accent); text-decoration: none; white-space: nowrap; }
+  iframe { flex: 1; width: 100%; border: 0; background: #525659; }
+  @media (max-width: 960px) {
+    main { grid-template-columns: 1fr; height: auto; }
+    .column { overflow: visible; }
+    .viewer { height: 80vh; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="3" width="20" height="26" rx="3" fill="#1f3a8a"/><rect x="10" y="9" width="12" height="2" fill="#fff"/><rect x="10" y="14" width="12" height="2" fill="#fff"/><rect x="10" y="19" width="8" height="2" fill="#facc15"/></svg>
+  <div>
+    <h1>RAG Docs Assistant</h1>
+    <p>Answers come only from the documents, and every answer cites its pages.</p>
+  </div>
+  <div class="status"><span class="dot" id="dot"></span><span id="status">Connecting…</span></div>
+</header>
+<main>
+  <section class="column">
+    <div class="card">
+      <form id="form">
+        <textarea id="question" rows="1" maxlength="1000" placeholder="Ask a question about the documents…" autofocus></textarea>
+        <button class="primary" id="ask" type="submit">Ask</button>
+      </form>
+      <div class="examples" id="examples"><span>Try:</span></div>
+    </div>
+    <div class="card">
+      <p class="label">Answer</p>
+      <div id="answer"><span class="placeholder">Ask a question to get an answer with citations. Click a citation to open its page.</span></div>
+      <div class="meta" id="meta"></div>
+    </div>
+    <div class="card" id="sources-card" hidden>
+      <p class="label">Sources given to the model</p>
+      <div id="sources"></div>
+    </div>
+  </section>
+  <section class="viewer">
+    <div class="viewer-bar"><strong id="viewer-title">No document</strong><span id="viewer-page"></span><a id="viewer-link" href="#" target="_blank" rel="noopener">Open ↗</a></div>
+    <iframe id="viewer" title="PDF viewer"></iframe>
+  </section>
+</main>
+<script>
+const EXAMPLES = [
+  "What is the maximum fine for a prohibited AI practice?",
+  "Is emotion recognition allowed in the workplace?",
+  "When does the AI Act apply?",
+  "What must chatbots disclose to users?",
+];
+const $ = (id) => document.getElementById(id);
+let sources = [];
+let controller = null;  // the request in flight; a new question aborts it
+
+function escapeHtml(text) {
+  return text.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// Plain text with [n] markers -> paragraphs and bullets with clickable citations.
+function renderAnswer(text) {
+  const inline = (line) => escapeHtml(line)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\[(\d+(?:\s*[,;]\s*\d+)*)\]/g, (match, group) => group.split(/[,;]/).map((n) => {
+      n = n.trim();
+      return sources[n - 1] ? `<button class="cite" data-n="${n}" title="${escapeHtml(sources[n - 1].pages)}">${n}</button>` : `[${n}]`;
+    }).join(""));
+  const blocks = [];
+  let list = null;
+  for (const raw of text.split("\n")) {
+    const line = raw.trim();
+    if (!line) { list = null; continue; }
+    const bullet = line.match(/^(?:[-*•]|\d+[.)])\s+(.*)$/);
+    if (bullet) {
+      if (!list) { list = []; blocks.push(list); }
+      list.push(`<li>${inline(bullet[1])}</li>`);
+    } else {
+      list = null;
+      blocks.push(`<p>${inline(line)}</p>`);
+    }
+  }
+  return blocks.map((b) => Array.isArray(b) ? `<ul>${b.join("")}</ul>` : b).join("");
+}
+
+function showPage(doc, page) {
+  const url = `/files/${encodeURIComponent(doc)}`;
+  // The query forces a reload, so the viewer jumps to the page; the hash also hides the thumbnails.
+  $("viewer").src = `${url}?p=${page}#page=${page}&navpanes=0&view=FitH`;
+  $("viewer-title").textContent = doc;
+  $("viewer-page").textContent = `page ${page}`;
+  $("viewer-link").href = `${url}#page=${page}`;
+}
+
+function openSource(n) {
+  const source = sources[n - 1];
+  if (!source) return;
+  showPage(source.doc, source.page_start);
+  document.querySelectorAll(".source").forEach((el) => el.classList.toggle("active", el.dataset.n === String(n)));
+  document.querySelector(`.source[data-n="${n}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+function renderSources() {
+  $("sources-card").hidden = sources.length === 0;
+  $("sources").innerHTML = sources.map((s) => `
+    <div class="source${s.cited ? " cited" : ""}" data-n="${s.n}">
+      <div class="head"><span class="num">[${s.n}]</span><span class="section">${escapeHtml(s.section || s.doc)}</span>
+        ${s.cited ? '<span class="tag">CITED</span>' : ""}<span class="pages">${escapeHtml(s.pages)}</span></div>
+      <div class="text">${escapeHtml(s.text)}</div>
+    </div>`).join("");
+}
+
+async function ask(question) {
+  controller?.abort();
+  const mine = controller = new AbortController();
+  $("ask").disabled = true;
+  $("answer").innerHTML = '<span class="placeholder"><span class="spinner"></span>Searching the documents…</span>';
+  $("meta").textContent = "";
+  sources = [];
+  renderSources();
+  let text = "";
+  try {
+    const response = await fetch("/api/ask/stream", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question }), signal: mine.signal,
+    });
+    if (!response.ok) {
+      const body = await response.json().catch(() => ({}));
+      throw new Error(typeof body.detail === "string" ? body.detail : `Request failed (${response.status})`);
+    }
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let newline;
+      while ((newline = buffer.indexOf("\n")) >= 0) {
+        const event = JSON.parse(buffer.slice(0, newline));
+        buffer = buffer.slice(newline + 1);
+        if (event.type === "sources") {
+          sources = event.sources;
+          renderSources();
+          $("answer").innerHTML = '<span class="placeholder"><span class="spinner"></span>Writing the answer…</span>';
+        } else if (event.type === "token") {
+          text += event.text;
+          $("answer").innerHTML = renderAnswer(text);
+        } else if (event.type === "answer") {
+          sources = event.sources;
+          renderSources();
+          $("answer").innerHTML = event.refused ? `<p class="refused">${escapeHtml(event.answer)}</p>` : renderAnswer(event.answer);
+          const t = event.timings;
+          $("meta").textContent = `${sources.length} sources retrieved in ${t.retrieval_s.toFixed(2)} s · answer in ${t.generation_s.toFixed(1)} s`;
+          if (event.citations.length) openSource(event.citations[0]);
+        } else if (event.type === "error") {
+          throw new Error(event.detail);
+        }
+      }
+    }
+  } catch (err) {
+    if (err.name !== "AbortError") $("answer").innerHTML = `<p class="error">${escapeHtml(err.message)}</p>`;
+  } finally {
+    if (controller === mine) {
+      controller = null;
+      $("ask").disabled = false;
+    }
+  }
+}
+
+$("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const question = $("question").value.trim();
+  if (question) ask(question);
+});
+$("question").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); }
+});
+$("answer").addEventListener("click", (e) => {
+  const button = e.target.closest(".cite");
+  if (button) openSource(Number(button.dataset.n));
+});
+$("sources").addEventListener("click", (e) => {
+  const card = e.target.closest(".source");
+  if (!card) return;
+  card.classList.toggle("open");
+  openSource(Number(card.dataset.n));
+});
+for (const example of EXAMPLES) {
+  const chip = document.createElement("button");
+  chip.className = "chip";
+  chip.type = "button";
+  chip.textContent = example;
+  chip.addEventListener("click", () => { $("question").value = example; ask(example); });
+  $("examples").appendChild(chip);
+}
+
+fetch("/api/health").then((r) => r.json()).then((h) => {
+  $("dot").className = `dot ${h.status === "ok" ? "ok" : "warn"}`;
+  $("status").textContent = h.status === "ok"
+    ? `${h.llm_model} · ${h.chunks} chunks · ${h.retrieval_mode}`
+    : (h.ollama !== "ok" ? "Ollama is not reachable" : h.chunks ? "A model is missing in Ollama" : "Index is not built");
+}).catch(() => { $("dot").className = "dot warn"; $("status").textContent = "API not reachable"; });
+fetch("/api/documents").then((r) => r.ok ? r.json() : []).then((docs) => { if (docs.length) showPage(docs[0].doc, 1); });
+</script>
+</body>
+</html>
