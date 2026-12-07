@@ -1,0 +1,13 @@
+# Runs Ollama on an Intel or AMD GPU through Vulkan. Tested on the integrated GPU of an Intel Core
+# Ultra 7 355, where prompt processing is about 3x faster than on the CPU.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+#
+# For an NVIDIA GPU, follow https://docs.ollama.com/docker instead.
+
+services:
+  ollama:
+    devices:
+      - /dev/dri:/dev/dri
+    environment:
+      OLLAMA_IGPU_ENABLE: "1"  # Ollama skips integrated GPUs unless this is set

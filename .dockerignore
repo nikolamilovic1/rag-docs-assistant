@@ -1,0 +1,11 @@
+.git
+.github
+.venv
+.env
+.pytest_cache
+**/__pycache__
+data/index
+data/bench
+docs
+eval
+tests

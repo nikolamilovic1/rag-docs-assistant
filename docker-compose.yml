@@ -1,0 +1,60 @@
+# docker compose up --build    then open http://localhost:8000
+#
+# The first start downloads the models (about 3.1 GB) and builds the index; later starts take seconds.
+# For an Intel or AMD GPU add the override:  docker compose -f docker-compose.yml -f docker-compose.gpu.yml up --build
+# To change models, set LLM_MODEL / EMBED_MODEL in the shell or in a .env file (see .env.example).
+
+x-models: &models
+  LLM_MODEL: ${LLM_MODEL:-qwen3:4b-instruct}
+  EMBED_MODEL: ${EMBED_MODEL:-embeddinggemma:300m}
+
+services:
+  ollama:
+    image: ollama/ollama:0.40.21
+    environment:
+      OLLAMA_MAX_LOADED_MODELS: 2  # the LLM and the embedding model, nothing else stays in memory
+      OLLAMA_NUM_PARALLEL: 1
+      LLAMA_ARG_CACHE_RAM: 1024  # MiB for llama.cpp's prompt cache, which otherwise grows to 8 GiB
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  # Pulls the models once, then exits. Models already downloaded are only checked.
+  models:
+    image: ollama/ollama:0.40.21
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      <<: *models
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["sh", "-c", "ollama pull \"$$LLM_MODEL\" && ollama pull \"$$EMBED_MODEL\""]
+    restart: "no"
+
+  api:
+    build: .
+    depends_on:
+      models:
+        condition: service_completed_successfully
+    environment:
+      <<: *models
+      OLLAMA_URL: http://ollama:11434
+      RETRIEVAL_MODE: ${RETRIEVAL_MODE:-hybrid}
+      TOP_K: ${TOP_K:-5}
+      NUM_THREAD: ${NUM_THREAD:-}  # CPU threads for Ollama; empty lets Ollama decide
+      CHUNK_MAX_WORDS: ${CHUNK_MAX_WORDS:-}  # empty values fall back to the defaults in ragdocs/config.py
+      MAX_CONCURRENT_ANSWERS: ${MAX_CONCURRENT_ANSWERS:-}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - index:/app/data/index
+    restart: unless-stopped
+
+volumes:
+  ollama:
+  index:
