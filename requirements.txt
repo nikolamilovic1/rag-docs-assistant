@@ -1,0 +1,8 @@
+chromadb==1.5.9
+fastapi==0.165.2
+httpx==0.29.0
+pydantic-settings==2.16.4
+pypdf==7.3.0
+rank-bm25==0.2.2
+snowballstemmer==3.2.1
+uvicorn==0.56.0
