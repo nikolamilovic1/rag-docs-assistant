@@ -6,6 +6,8 @@ Ask questions about PDF documents and get short answers that cite the exact page
 
 ![The answer streams in, cites Article 99 on page 115, and the PDF viewer opens at that page](docs/demo.gif)
 
+**Live demo:** https://rag-docs-assistant.redpebble-f1132300.italynorth.azurecontainerapps.io, on Azure Container Apps within the free monthly grant. It scales to zero when idle, so the first visit after a pause takes about a minute and a half to start, and an answer takes 25–50 s on its 4 vCPUs.
+
 ## How it works
 
 ```mermaid
@@ -156,7 +158,7 @@ To use your own documents, put PDFs in `data/docs/` and run `python -m ragdocs.i
 
 [deploy/Dockerfile](deploy/Dockerfile) builds one container for the cloud: Ollama for CPUs (without the 4.4 GB of CUDA libraries in the official image), both models, the API, and an index built at image build time. A cold start then only loads the models from local disk. [deploy/main.bicep](deploy/main.bicep) runs it on Azure Container Apps (Consumption plan):
 
-- **Scales to zero.** While nobody uses the demo, no replica runs and nothing is billed. The first question after a pause waits while Azure pulls the image and starts the container.
+- **Scales to zero.** While nobody uses the demo, no replica runs and nothing is billed. The first request after a pause waits while Azure pulls the 3.2 GB image and starts the container: 84 s in a test. Answers then take 25–50 s.
 - **One replica at most**, with 4 vCPU and 8 GiB. Heavy traffic gets status 429 instead of more replicas, which caps the cost.
 - **No Log Analytics workspace**, so there are no log ingestion charges.
 - **Free in practice.** Each subscription gets 180,000 vCPU-seconds and 360,000 GiB-seconds a month for free, which is about 12.5 hours of active use at this size. [deploy/budget.bicep](deploy/budget.bicep) emails you as soon as anything is charged.
@@ -167,10 +169,10 @@ To use your own documents, put PDFs in `data/docs/` and run `python -m ragdocs.i
 # 2. Deploy with the Azure CLI (or prefix each command with: docker run -it -v ~/.azure:/root/.azure -v $PWD:/repo -w /repo mcr.microsoft.com/azure-cli)
 az login
 az provider register --namespace Microsoft.App --wait
-az group create --name rag-docs-assistant --location westeurope
+az group create --name rag-docs-assistant --location italynorth   # West Europe refused new subscriptions
 az deployment group create --resource-group rag-docs-assistant --template-file deploy/main.bicep \
   --parameters image=ghcr.io/<owner>/rag-docs-assistant:latest
-az deployment sub create --location westeurope --template-file deploy/budget.bicep --parameters contactEmail=<you@example.com>
+az deployment sub create --location italynorth --template-file deploy/budget.bicep --parameters contactEmail=<you@example.com>
 
 # To remove everything again:
 az group delete --name rag-docs-assistant

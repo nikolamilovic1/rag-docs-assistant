@@ -1,7 +1,7 @@
 // A monthly cost budget for the subscription that emails you when spending starts.
 // It only alerts; it does not stop anything.
 //
-//   az deployment sub create -l westeurope -f deploy/budget.bicep -p contactEmail=you@example.com
+//   az deployment sub create -l italynorth -f deploy/budget.bicep -p contactEmail=you@example.com
 
 targetScope = 'subscription'
 
