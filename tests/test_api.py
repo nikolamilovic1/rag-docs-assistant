@@ -195,6 +195,8 @@ def test_ui_and_pdf_files_are_served(settings, pipeline):
         pdf = client.get("/files/act.pdf")
         other = [client.get(path) for path in ("/files/notes.txt", "/files/%2e%2e/secret.txt", "/files/..%2Fsecret.txt")]
     assert page.status_code == 200 and "RAG Docs Assistant" in page.text
+    with make_client(settings, pipeline) as client:
+        assert client.get("/robots.txt").text == "User-agent: *\nDisallow: /\n"
     assert pdf.status_code == 200 and pdf.content[:5] == b"%PDF-"
     assert all(r.status_code == 404 and b"secret" not in r.content for r in other)
 

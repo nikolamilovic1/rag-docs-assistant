@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
-from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -251,6 +251,11 @@ def create_app(settings: Settings | None = None, services_factory: Callable[[Set
     @app.get("/", include_in_schema=False)
     def index() -> FileResponse:
         return FileResponse(STATIC_DIR / "index.html")
+
+    @app.get("/robots.txt", include_in_schema=False)
+    def robots() -> PlainTextResponse:
+        # A hosted demo scales to zero when idle; crawlers would keep waking it up, and every wake-up costs.
+        return PlainTextResponse("User-agent: *\nDisallow: /\n")
 
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
     return app
