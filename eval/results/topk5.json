@@ -1,0 +1,876 @@
+{
+  "config": {
+    "date": "2026-12-07",
+    "llm_model": "qwen3:4b-instruct",
+    "embed_model": "embeddinggemma:300m",
+    "retrieval_mode": "hybrid",
+    "top_k": 5,
+    "chunks": 654,
+    "chunk_max_words": 180
+  },
+  "summary": {
+    "questions": 30,
+    "accuracy": 93.3,
+    "answerable_accuracy": 92.0,
+    "refusal_accuracy": 100.0,
+    "answers_with_citation": 100.0,
+    "citation_on_gold_page": 96.0,
+    "retrieval_hit": 96.0,
+    "mrr": 0.82,
+    "median_latency_s": 11.4
+  },
+  "items": [
+    {
+      "id": "q01",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 0.5,
+      "question": "When does the AI Act enter into force?",
+      "answer": "The AI Act enters into force on the twentieth day following that of its publication in the Official Journal of the European Union [2]. It shall apply from 2 August 2026 [2].",
+      "expected": "On the twentieth day following its publication in the Official Journal of the European Union (Article 113).",
+      "gold_pages": [
+        123
+      ],
+      "cited_pages": [
+        "p. 123"
+      ],
+      "retrieved_pages": [
+        "p. 121",
+        "p. 123",
+        "p. 87",
+        "p. 122",
+        "p. 1"
+      ],
+      "latency_s": 10.0
+    },
+    {
+      "id": "q02",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "question": "From which date does the AI Act generally apply?",
+      "answer": "The AI Act generally applies from 2 August 2026 [2]. However, certain provisions, such as prohibitions, should already apply from 2 February 2025 [5]. The full application of the Regulation, including the governance and enforcement, is scheduled for 2 August 2026 [5].",
+      "expected": "From 2 August 2026, with exceptions for some chapters (Article 113).",
+      "gold_pages": [
+        123,
+        44
+      ],
+      "cited_pages": [
+        "p. 121",
+        "p. 44"
+      ],
+      "retrieved_pages": [
+        "p. 44",
+        "p. 121",
+        "p. 44",
+        "p. 46",
+        "p. 44"
+      ],
+      "latency_s": 12.3
+    },
+    {
+      "id": "q03",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "question": "From when do the prohibitions of certain AI practices apply?",
+      "answer": "The prohibitions of certain AI practices apply from 2 February 2025 [1].",
+      "expected": "Chapters I and II, which include the prohibited practices, apply from 2 February 2025 (Article 113(a)).",
+      "gold_pages": [
+        123,
+        44
+      ],
+      "cited_pages": [
+        "p. 44"
+      ],
+      "retrieved_pages": [
+        "p. 44",
+        "p. 51",
+        "p. 51",
+        "p. 51",
+        "pp. 51–52"
+      ],
+      "latency_s": 6.4
+    },
+    {
+      "id": "q04",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "question": "By when must the codes of practice for general-purpose AI models be ready?",
+      "answer": "The codes of practice for general-purpose AI models must be ready by 2 May 2025 [1][3].",
+      "expected": "At the latest by 2 May 2025 (Article 56(9)).",
+      "gold_pages": [
+        87,
+        44
+      ],
+      "cited_pages": [
+        "p. 87",
+        "p. 44"
+      ],
+      "retrieved_pages": [
+        "p. 87",
+        "p. 30",
+        "p. 44",
+        "p. 87",
+        "p. 87"
+      ],
+      "latency_s": 7.5
+    },
+    {
+      "id": "q05",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 0.5,
+      "question": "What is the maximum fine for engaging in a prohibited AI practice?",
+      "answer": "The maximum fine for engaging in a prohibited AI practice is EUR 35,000,000 or, if the offender is an undertaking, up to 7% of its total worldwide annual turnover for the preceding financial year, whichever is higher [2].",
+      "expected": "Up to EUR 35 000 000 or, for an undertaking, up to 7 % of its total worldwide annual turnover for the preceding financial year, whichever is higher (Article 99(3)).",
+      "gold_pages": [
+        115
+      ],
+      "cited_pages": [
+        "p. 115"
+      ],
+      "retrieved_pages": [
+        "p. 117",
+        "p. 115",
+        "p. 51",
+        "pp. 117–118",
+        "p. 51"
+      ],
+      "latency_s": 11.7
+    },
+    {
+      "id": "q06",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "question": "What fine applies for supplying incorrect, incomplete or misleading information to notified bodies or national competent authorities?",
+      "answer": "An administrative fine of up to EUR 7 500 000 or, if the offender is an undertaking, up to 1 % of its total worldwide annual turnover for the preceding financial year, whichever is higher, applies for supplying incorrect, incomplete or misleading information to notified bodies or national competent authorities [1]. For SMEs, including start-ups, the fine is up to the lower of the amounts specified in paragraphs 3, 4, and 5 of Article 99 [1].",
+      "expected": "Up to EUR 7 500 000 or, for an undertaking, up to 1 % of its total worldwide annual turnover, whichever is higher (Article 99(5)).",
+      "gold_pages": [
+        116
+      ],
+      "cited_pages": [
+        "pp. 115–116"
+      ],
+      "retrieved_pages": [
+        "pp. 115–116",
+        "p. 116",
+        "pp. 117–118",
+        "p. 75",
+        "p. 116"
+      ],
+      "latency_s": 16.5
+    },
+    {
+      "id": "q07",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "question": "For SMEs and start-ups, is a fine the higher or the lower of the percentage and the fixed amount?",
+      "answer": "For SMEs and start-ups, each fine referred to in Article 99 shall be up to the percentages or amount referred to in paragraphs 3, 4 and 5, whichever thereof is lower [1]. This means that the fine is the lower of the percentage and the fixed amount [1].",
+      "expected": "The lower of the two (Article 99(6)).",
+      "gold_pages": [
+        116
+      ],
+      "cited_pages": [
+        "pp. 115–116"
+      ],
+      "retrieved_pages": [
+        "pp. 115–116",
+        "pp. 117–118",
+        "p. 94",
+        "p. 37",
+        "p. 115"
+      ],
+      "latency_s": 11.4
+    },
+    {
+      "id": "q08",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 0.5,
+      "question": "Above what amount of training compute is a general-purpose AI model presumed to have high-impact capabilities?",
+      "answer": "A general-purpose AI model is presumed to have high-impact capabilities when the cumulative amount of computation used for its training measured in floating point operations is greater than 10^25 [2].",
+      "expected": "When the cumulative amount of computation used for its training is greater than 10^25 floating point operations (Article 51(2)).",
+      "gold_pages": [
+        83
+      ],
+      "cited_pages": [
+        "p. 83"
+      ],
+      "retrieved_pages": [
+        "p. 29",
+        "p. 83",
+        "p. 29",
+        "p. 144",
+        "p. 50"
+      ],
+      "latency_s": 9.6
+    },
+    {
+      "id": "q09",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 0.25,
+      "question": "When is a general-purpose AI model presumed to have a high impact on the internal market because of its reach?",
+      "answer": "A general-purpose AI model is presumed to have a high impact on the internal market because of its reach when it has been made available to at least 10,000 registered business users established in the Union [4].",
+      "expected": "When it has been made available to at least 10 000 registered business users established in the Union (Annex XIII).",
+      "gold_pages": [
+        144
+      ],
+      "cited_pages": [
+        "p. 144"
+      ],
+      "retrieved_pages": [
+        "p. 29",
+        "p. 29",
+        "p. 50",
+        "p. 144",
+        "p. 29"
+      ],
+      "latency_s": 9.0
+    },
+    {
+      "id": "q10",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 0.5,
+      "question": "Is it allowed to use AI to infer the emotions of employees in the workplace?",
+      "answer": "No, it is not allowed to use AI to infer the emotions of employees in the workplace. The use of AI systems to infer emotions of natural persons in the areas of workplace and education institutions is prohibited, except where the AI system is intended for medical or safety reasons [2]. This prohibition applies to emotion recognition systems that identify or infer emotions such as happiness, sadness, anger, or other emotions based on biometric data [3]. Therefore, such systems cannot be placed on the market, put into service, or used for this specific purpose in workplace settings [2].",
+      "expected": "No. It is prohibited, except where the AI system is intended for medical or safety reasons (Article 5(1)(f)).",
+      "gold_pages": [
+        51
+      ],
+      "cited_pages": [
+        "pp. 51–52",
+        "p. 5"
+      ],
+      "retrieved_pages": [
+        "p. 12",
+        "pp. 51–52",
+        "p. 5",
+        "p. 82",
+        "p. 12"
+      ],
+      "latency_s": 16.8
+    },
+    {
+      "id": "q11",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "question": "If real-time remote biometric identification is used without authorisation in a duly justified case of urgency, within how many hours must the authorisation be requested?",
+      "answer": "The authorisation must be requested without undue delay, at the latest within 24 hours. [1][4]",
+      "expected": "Without undue delay and at the latest within 24 hours (Article 5(3)).",
+      "gold_pages": [
+        52,
+        10
+      ],
+      "cited_pages": [
+        "p. 52",
+        "p. 10"
+      ],
+      "retrieved_pages": [
+        "p. 52",
+        "p. 10",
+        "p. 52",
+        "p. 10",
+        "pp. 52–53"
+      ],
+      "latency_s": 7.8
+    },
+    {
+      "id": "q12",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "question": "What is the general deadline for a provider to report a serious incident?",
+      "answer": "The general deadline for a provider to report a serious incident is not later than 15 days after the provider or, where applicable, the deployer becomes aware of the serious incident [2]. In the case of a widespread infringement or a serious incident as defined in Article 3, point (49)(b), the report must be provided immediately and not later than two days after awareness [2]. For incidents involving death, the report must be made immediately after establishing or suspecting a causal relationship, but not later than 10 days after awareness [1].",
+      "expected": "Immediately after establishing a causal link, and not later than 15 days after becoming aware of the serious incident (Article 73(2)).",
+      "gold_pages": [
+        102
+      ],
+      "cited_pages": [
+        "p. 102",
+        "pp. 101–102"
+      ],
+      "retrieved_pages": [
+        "p. 102",
+        "pp. 101–102",
+        "p. 102",
+        "p. 102",
+        "p. 39"
+      ],
+      "latency_s": 17.6
+    },
+    {
+      "id": "q13",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "question": "How many people must separately verify an identification made by a high-risk remote biometric identification system before any action is taken?",
+      "answer": "At least two natural persons must separately verify an identification made by a high-risk remote biometric identification system before any action is taken [1].",
+      "expected": "At least two natural persons with the necessary competence, training and authority (Article 14(5)).",
+      "gold_pages": [
+        61,
+        21
+      ],
+      "cited_pages": [
+        "p. 21"
+      ],
+      "retrieved_pages": [
+        "p. 21",
+        "pp. 68–69",
+        "pp. 48–49",
+        "p. 5",
+        "p. 15"
+      ],
+      "latency_s": 8.4
+    },
+    {
+      "id": "q14",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "question": "For how long must deployers of high-risk AI systems keep the logs generated by the system?",
+      "answer": "Deployers of high-risk AI systems shall keep the logs automatically generated by that high-risk AI system for a period appropriate to the intended purpose of the high-risk AI system, of at least six months, unless provided otherwise in applicable Union or national law, in particular in Union law on the protection of personal data [2].",
+      "expected": "For a period appropriate to the intended purpose, of at least six months, unless Union or national law provides otherwise (Article 26(6)).",
+      "gold_pages": [
+        68,
+        64
+      ],
+      "cited_pages": [
+        "p. 68"
+      ],
+      "retrieved_pages": [
+        "p. 64",
+        "p. 68",
+        "p. 65",
+        "p. 59",
+        "p. 64"
+      ],
+      "latency_s": 11.5
+    },
+    {
+      "id": "q15",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "question": "How long must a provider keep the technical documentation of a high-risk AI system?",
+      "answer": "A provider must keep the technical documentation of a high-risk AI system for a period ending 10 years after the high-risk AI system has been placed on the market or put into service [1][3].",
+      "expected": "For 10 years after the high-risk AI system has been placed on the market or put into service (Article 18(1)).",
+      "gold_pages": [
+        63
+      ],
+      "cited_pages": [
+        "pp. 63–64",
+        "p. 65"
+      ],
+      "retrieved_pages": [
+        "pp. 63–64",
+        "p. 64",
+        "p. 65",
+        "p. 20",
+        "p. 66"
+      ],
+      "latency_s": 8.6
+    },
+    {
+      "id": "q16",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "question": "How is the European Artificial Intelligence Board composed?",
+      "answer": "The European Artificial Intelligence Board is composed of one representative per Member State. The European Data Protection Supervisor shall participate as an observer, and the AI Office shall attend the Board’s meetings without taking part in the votes. Other national and Union authorities, bodies, or experts may be invited on a case-by-case basis if the issues discussed are relevant to them [1]. Each representative is designated by their Member State for a period of three years, renewable once [1].",
+      "expected": "Of one representative per Member State. The European Data Protection Supervisor participates as an observer, and the AI Office attends without taking part in the votes (Article 65(2)).",
+      "gold_pages": [
+        95
+      ],
+      "cited_pages": [
+        "p. 95"
+      ],
+      "retrieved_pages": [
+        "p. 95",
+        "p. 96",
+        "p. 96",
+        "p. 6",
+        "p. 38"
+      ],
+      "latency_s": 14.4
+    },
+    {
+      "id": "q17",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "question": "How must the CE marking be affixed to a high-risk AI system?",
+      "answer": "The CE marking must be affixed visibly, legibly, and indelibly to a high-risk AI system [2]. If this is not possible or warranted due to the nature of the system, it shall be affixed to the packaging or to the accompanying documentation, as appropriate [2]. For high-risk AI systems provided digitally, a digital CE marking shall be used, only if it can easily be accessed via the interface from which that system is accessed or via an easily accessible machine-readable code or other electronic means [2]. For high-risk AI systems embedded in a product, a physical CE marking should be affixed, and may be complemented by a digital CE marking [3]. The provider must affix the CE marking to the system or, where that is not possible, on its packaging or accompanying documentation [4].",
+      "expected": "Visibly, legibly and indelibly; where that is not possible, on the packaging or the accompanying documentation (Article 48(3)).",
+      "gold_pages": [
+        81
+      ],
+      "cited_pages": [
+        "p. 81",
+        "p. 33",
+        "p. 62"
+      ],
+      "retrieved_pages": [
+        "p. 81",
+        "p. 81",
+        "p. 33",
+        "p. 62",
+        "p. 65"
+      ],
+      "latency_s": 21.5
+    },
+    {
+      "id": "q18",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "question": "Does the AI Act apply to AI systems used exclusively for military purposes?",
+      "answer": "No, the AI Act does not apply to AI systems used exclusively for military purposes. The Act excludes such systems from its scope regardless of the type of entity carrying out those activities [1][5]. This exclusion is justified by the specificities of military and defence activities and the responsibility of Member States under Article 4(2) TEU [1].",
+      "expected": "No. AI systems placed on the market, put into service or used exclusively for military, defence or national security purposes are outside its scope (Article 2(3)).",
+      "gold_pages": [
+        45,
+        7
+      ],
+      "cited_pages": [
+        "p. 7",
+        "p. 45"
+      ],
+      "retrieved_pages": [
+        "p. 7",
+        "p. 7",
+        "p. 45",
+        "p. 7",
+        "p. 45"
+      ],
+      "latency_s": 11.8
+    },
+    {
+      "id": "q19",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "question": "How often does the Commission assess whether the list of high-risk use cases in Annex III and the list of prohibited practices need to be amended?",
+      "answer": "The Commission assesses whether the list of high-risk use cases in Annex III and the list of prohibited practices need to be amended once a year. This assessment is to be carried out annually, starting from the entry into force of the Regulation, and continues until the end of the period of the delegation of power laid down in Article 97 [1]. Additionally, by 2 August 2028 and every four years thereafter, the Commission shall evaluate and report on the need for amendments to the list of high-risk area headings in Annex III and to the list of prohibited practices [2]. Therefore, the assessment occurs annually and also at specific intervals of four years starting from 2028 [1][2].",
+      "expected": "Once a year (Article 112(1)).",
+      "gold_pages": [
+        122,
+        43
+      ],
+      "cited_pages": [
+        "p. 122",
+        "p. 43"
+      ],
+      "retrieved_pages": [
+        "p. 122",
+        "p. 43",
+        "pp. 54–55",
+        "p. 55",
+        "p. 54"
+      ],
+      "latency_s": 19.7
+    },
+    {
+      "id": "q20",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "question": "Which deployers must carry out a fundamental rights impact assessment before using a high-risk AI system?",
+      "answer": "Deployers that are bodies governed by public law, or private entities providing public services, and deployers of high-risk AI systems referred to in points 5 (b) and (c) of Annex III, must carry out a fundamental rights impact assessment before using a high-risk AI system [2]. This includes private entities providing public services in areas such as education, healthcare, social services, housing, and administration of justice [1].",
+      "expected": "Deployers that are bodies governed by public law or private entities providing public services, and deployers of systems that assess creditworthiness or price life and health insurance (Annex III, points 5(b) and (c)) (Article 27(1)).",
+      "gold_pages": [
+        69,
+        25
+      ],
+      "cited_pages": [
+        "p. 25",
+        "p. 69"
+      ],
+      "retrieved_pages": [
+        "p. 25",
+        "p. 69",
+        "pp. 69–70",
+        "p. 26",
+        "p. 70"
+      ],
+      "latency_s": 14.3
+    },
+    {
+      "id": "q21",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "question": "What must providers and deployers of AI systems do about AI literacy?",
+      "answer": "Providers and deployers of AI systems shall take measures to ensure, to their best extent, a sufficient level of AI literacy of their staff and other persons dealing with the operation and use of AI systems on their behalf, taking into account their technical knowledge, experience, education and training and the context the AI systems are to be used in, and considering the persons or groups of persons on whom the AI systems are to be used [1]. AI literacy should equip providers, deployers and affected persons with the necessary notions to make informed decisions regarding AI systems, including understanding the correct application of technical elements during development, measures during use, interpretation of outputs, and the impact of AI-assisted decisions on individuals [2]. The European Artificial Intelligence Board should support the Commission in promoting AI literacy tools, public awareness, and understanding of the benefits, risks, safeguards, rights, and obligations related to AI systems [3]. Additionally, codes of conduct may be drawn up to promote AI literacy, particularly among persons dealing with the development, operation, and use of AI systems [5].",
+      "expected": "Take measures to ensure, to their best extent, a sufficient level of AI literacy of their staff and other persons dealing with the operation and use of AI systems on their behalf (Article 4).",
+      "gold_pages": [
+        51
+      ],
+      "cited_pages": [
+        "p. 51",
+        "p. 6",
+        "p. 6",
+        "p. 113"
+      ],
+      "retrieved_pages": [
+        "p. 51",
+        "p. 6",
+        "p. 6",
+        "p. 21",
+        "p. 113"
+      ],
+      "latency_s": 27.0
+    },
+    {
+      "id": "q22",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "question": "Under what condition is an AI system listed in Annex III always considered high-risk?",
+      "answer": "An AI system listed in Annex III is always considered high-risk where the AI system performs profiling of natural persons [1].",
+      "expected": "When it performs profiling of natural persons (Article 6(3)).",
+      "gold_pages": [
+        54
+      ],
+      "cited_pages": [
+        "p. 54"
+      ],
+      "retrieved_pages": [
+        "p. 54",
+        "p. 53",
+        "pp. 54–55",
+        "p. 55",
+        "p. 54"
+      ],
+      "latency_s": 6.9
+    },
+    {
+      "id": "q23",
+      "answerable": true,
+      "correct": true,
+      "missing": [],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 1.0,
+      "question": "What must providers ensure for AI systems that interact directly with people, such as chatbots?",
+      "answer": "Providers must ensure that AI systems intended to interact directly with natural persons are designed and developed in such a way that the natural persons concerned are informed that they are interacting with an AI system, unless this is obvious from the point of view of a natural person who is reasonably well-informed, observant and circumspect, taking into account the circumstances and the context of use [1]. This obligation applies to AI systems such as online chatbots that perform searches of all websites and generate a single output combining different sources of information [2]. Additionally, when implementing this obligation, the characteristics of natural persons belonging to vulnerable groups due to their age or disability should be taken into account if the AI system is intended to interact with those groups [3].",
+      "expected": "That the people concerned are informed that they are interacting with an AI system, unless this is obvious to a reasonably well-informed person (Article 50(1)).",
+      "gold_pages": [
+        82,
+        33
+      ],
+      "cited_pages": [
+        "p. 82",
+        "p. 31",
+        "p. 33"
+      ],
+      "retrieved_pages": [
+        "p. 82",
+        "p. 31",
+        "p. 33",
+        "p. 62",
+        "p. 82"
+      ],
+      "latency_s": 19.9
+    },
+    {
+      "id": "q24",
+      "answerable": true,
+      "correct": false,
+      "missing": [
+        "machine-based"
+      ],
+      "refused": false,
+      "cited": true,
+      "citation_correct": false,
+      "hit": false,
+      "reciprocal_rank": 0.0,
+      "question": "How does the AI Act define an 'AI system'?",
+      "answer": "The AI Act defines an 'AI system' as a system that can operate according to explicit or implicit objectives, with the capability to infer, meaning it derives models or algorithms from inputs or data to produce outputs such as predictions, content, recommendations, or decisions that can influence physical and virtual environments [2][5]. It is distinct from simpler traditional software systems or programming approaches that rely solely on rules defined by natural persons to automatically execute operations [5]. An AI system is designed to operate with varying levels of autonomy and may exhibit adaptiveness through self-learning capabilities after deployment [2]. AI systems can be used on a stand-alone basis or as a component of a product, whether physically integrated (embedded) or serving functionality without integration (non-embedded) [2].",
+      "expected": "A machine-based system designed to operate with varying levels of autonomy, that may exhibit adaptiveness after deployment, and that infers from the input it receives how to generate outputs such as predictions, content, recommendations or decisions that can influence physical or virtual environments (Article 3(1)).",
+      "gold_pages": [
+        46
+      ],
+      "cited_pages": [
+        "p. 4",
+        "p. 4"
+      ],
+      "retrieved_pages": [
+        "p. 14",
+        "p. 4",
+        "p. 23",
+        "p. 14",
+        "p. 4"
+      ],
+      "latency_s": 20.2
+    },
+    {
+      "id": "q25",
+      "answerable": true,
+      "correct": false,
+      "missing": [
+        "employment"
+      ],
+      "refused": false,
+      "cited": true,
+      "citation_correct": true,
+      "hit": true,
+      "reciprocal_rank": 0.25,
+      "question": "Which areas does Annex III list for high-risk AI systems?",
+      "answer": "Annex III lists the following areas for high-risk AI systems: biometrics (including remote biometric identification systems, biometric categorisation based on sensitive attributes, and emotion recognition), critical infrastructure (AI systems used as safety components in the management and operation of critical digital infrastructure, road traffic, or in the supply of water, gas, heating or electricity), and education and vocational training (AI systems intended to determine access or admission or to assign natural persons to educational and vocational training institutions at all levels) [4].",
+      "expected": "Biometrics; critical infrastructure; education and vocational training; employment and workers' management; access to essential private and public services; law enforcement; migration, asylum and border control; administration of justice and democratic processes.",
+      "gold_pages": [
+        127,
+        128
+      ],
+      "cited_pages": [
+        "p. 127"
+      ],
+      "retrieved_pages": [
+        "pp. 54–55",
+        "p. 53",
+        "p. 55",
+        "p. 127",
+        "p. 54"
+      ],
+      "latency_s": 15.4
+    },
+    {
+      "id": "u01",
+      "answerable": false,
+      "correct": true,
+      "missing": [],
+      "refused": true,
+      "cited": false,
+      "citation_correct": null,
+      "hit": null,
+      "reciprocal_rank": null,
+      "question": "What is the maximum fine under the GDPR?",
+      "answer": "I could not find the answer in the documents.",
+      "expected": "Not in the document: the AI Act refers to the GDPR but does not state its fines.",
+      "gold_pages": [],
+      "cited_pages": [],
+      "retrieved_pages": [
+        "pp. 116–117",
+        "p. 117",
+        "pp. 115–116",
+        "p. 117",
+        "p. 42"
+      ],
+      "latency_s": 5.4
+    },
+    {
+      "id": "u02",
+      "answerable": false,
+      "correct": true,
+      "missing": [],
+      "refused": true,
+      "cited": false,
+      "citation_correct": null,
+      "hit": null,
+      "reciprocal_rank": null,
+      "question": "Which company developed ChatGPT?",
+      "answer": "I could not find the answer in the documents.",
+      "expected": "Not in the document.",
+      "gold_pages": [],
+      "cited_pages": [],
+      "retrieved_pages": [
+        "p. 112",
+        "p. 46",
+        "p. 91",
+        "p. 67",
+        "p. 86"
+      ],
+      "latency_s": 5.5
+    },
+    {
+      "id": "u03",
+      "answerable": false,
+      "correct": true,
+      "missing": [],
+      "refused": true,
+      "cited": false,
+      "citation_correct": null,
+      "hit": null,
+      "reciprocal_rank": null,
+      "question": "What is the capital of Montenegro?",
+      "answer": "I could not find the answer in the documents.",
+      "expected": "Not in the document.",
+      "gold_pages": [],
+      "cited_pages": [],
+      "retrieved_pages": [
+        "pp. 16–17",
+        "p. 99",
+        "p. 100",
+        "p. 110",
+        "p. 106"
+      ],
+      "latency_s": 4.3
+    },
+    {
+      "id": "u04",
+      "answerable": false,
+      "correct": true,
+      "missing": [],
+      "refused": true,
+      "cited": false,
+      "citation_correct": null,
+      "hit": null,
+      "reciprocal_rank": null,
+      "question": "Who is the current head of the European AI Office?",
+      "answer": "I could not find the answer in the documents.",
+      "expected": "Not in the document: the Regulation establishes the AI Office but names no people.",
+      "gold_pages": [],
+      "cited_pages": [],
+      "retrieved_pages": [
+        "p. 117",
+        "p. 122",
+        "p. 95",
+        "p. 96",
+        "p. 95"
+      ],
+      "latency_s": 5.3
+    },
+    {
+      "id": "u05",
+      "answerable": false,
+      "correct": true,
+      "missing": [],
+      "refused": true,
+      "cited": false,
+      "citation_correct": null,
+      "hit": null,
+      "reciprocal_rank": null,
+      "question": "In which year was the AI Act repealed?",
+      "answer": "I could not find the answer in the documents.",
+      "expected": "Not in the document: it does not say that the AI Act was repealed.",
+      "gold_pages": [],
+      "cited_pages": [],
+      "retrieved_pages": [
+        "pp. 13–14",
+        "p. 121",
+        "p. 121",
+        "p. 51",
+        "p. 114"
+      ],
+      "latency_s": 5.4
+    }
+  ]
+}
